@@ -1,63 +1,83 @@
 # Excalidraw Diagram Skill
 
-A coding agent skill that generates beautiful and practical Excalidraw diagrams from natural language descriptions. Not just boxes-and-arrows - diagrams that **argue visually**.
+Turn plain English descriptions into beautiful diagrams — no design skills needed. Just tell your AI coding tool what you want and it builds the diagram for you.
 
-Compatible with any coding agent that supports skills. For agents that read from `.claude/skills/` (like [Claude Code](https://docs.anthropic.com/en/docs/claude-code) and [OpenCode](https://github.com/nicepkg/OpenCode)), just drop it in and go.
+**Works with:** [Claude Code](https://docs.anthropic.com/en/docs/claude-code), [OpenCode](https://github.com/nicepkg/OpenCode), or any coding agent that supports skills.
 
-## What Makes This Different
+## What Does It Do?
 
-- **Diagrams that argue, not display.** Every shape/group of shapes mirrors the concept it represents — fan-outs for one-to-many, timelines for sequences, convergence for aggregation. No uniform card grids.
-- **Evidence artifacts.** As an example, technical diagrams include real code snippets and actual JSON payloads.
-- **Built-in visual validation.** A Playwright-based render pipeline lets the agent see its own output, catch layout issues (overlapping text, misaligned arrows, unbalanced spacing), and fix them in a loop before delivering.
-- **Brand-customizable.** All colors and brand styles live in a single file (`references/color-palette.md`). Swap it out and every diagram follows your palette.
+You describe a diagram in plain English. The AI builds it — shapes, arrows, colors, layout, everything. Then it checks its own work, fixes any visual issues, and gives you the final file.
 
-## Installation
+**Example:** You say *"Show me how a user logs in, the server checks their password, and sends back a token"* — and you get a polished diagram, not a mess of boxes.
 
-Clone or download this repo, then copy it into your project's `.claude/skills/` directory:
+## How to Set It Up (Step by Step)
 
-```bash
-git clone https://github.com/coleam00/excalidraw-diagram-skill.git
-cp -r excalidraw-diagram-skill .claude/skills/excalidraw-diagram
+### Step 1: Download the skill
+
+Go to [this GitHub page](https://github.com/AbdullahAbuHassann/Excalidraw-skill) and click the green **"Code"** button, then **"Download ZIP"**. Unzip the folder somewhere you can find it.
+
+Or if you're comfortable with a terminal:
+```
+git clone https://github.com/AbdullahAbuHassann/Excalidraw-skill.git
 ```
 
-## Setup
+### Step 2: Put it in the right place
 
-The skill includes a render pipeline that lets the agent visually validate its diagrams. There are two ways to set it up:
+Inside whatever project folder you're working in, create this path if it doesn't exist:
 
-**Option A: Ask your coding agent (easiest)**
-
-Just tell your agent: *"Set up the Excalidraw diagram skill renderer by following the instructions in SKILL.md."* It will run the commands for you.
-
-**Option B: Manual**
-
-```bash
-cd .claude/skills/excalidraw-diagram/references
-uv sync
-uv run playwright install chromium
+```
+your-project/
+  .claude/
+    skills/
 ```
 
-## Usage
+Then copy the downloaded folder into `.claude/skills/` and rename it to `excalidraw-diagram`. Your structure should look like:
 
-Ask your coding agent to create a diagram:
+```
+your-project/
+  .claude/
+    skills/
+      excalidraw-diagram/
+        SKILL.md
+        README.md
+        references/
+          ...
+```
 
-> "Create an Excalidraw diagram showing how the AG-UI protocol streams events from an AI agent to a frontend UI"
+### Step 3: Set up the renderer
 
-The skill handles the rest — concept mapping, layout, JSON generation, rendering, and visual validation.
+Open your coding tool (Claude Code, etc.), point it at your project folder, and just say:
 
-## Customize Colors
+> "Set up the Excalidraw diagram skill renderer by following the instructions in SKILL.md."
 
-Edit `references/color-palette.md` to match your brand. Everything else in the skill is universal design methodology.
+It will handle the rest automatically.
 
-## File Structure
+## How to Use It
+
+Once it's set up, just ask for a diagram in plain English. Examples:
+
+- *"Create an Excalidraw diagram showing how a user signs up, gets a confirmation email, and activates their account"*
+- *"Make a diagram of our app's architecture — frontend talks to API, API talks to database and cache"*
+- *"Diagram the steps of a pull request: branch, commit, open PR, review, merge"*
+
+The AI reads the skill, builds the diagram, renders it to check for issues, fixes anything that looks off, and delivers the final `.excalidraw` file.
+
+You can open `.excalidraw` files at [excalidraw.com](https://excalidraw.com) for free.
+
+## Want Different Colors?
+
+Open `references/color-palette.md` inside the skill folder and change the colors to whatever you want. Every diagram will follow your new palette.
+
+## What's Inside
 
 ```
 excalidraw-diagram/
-  SKILL.md                          # Design methodology + workflow
+  SKILL.md              — The brain: tells the AI how to design diagrams
   references/
-    color-palette.md                # Brand colors (edit this to customize)
-    element-templates.md            # JSON templates for each element type
-    json-schema.md                  # Excalidraw JSON format reference
-    render_excalidraw.py            # Render .excalidraw to PNG
-    render_template.html            # Browser template for rendering
-    pyproject.toml                  # Python dependencies (playwright)
+    color-palette.md    — Colors (edit this to customize)
+    element-templates.md — Shape templates
+    json-schema.md      — Diagram file format reference
+    render_excalidraw.py — Turns diagrams into images for checking
+    render_template.html — Helper for rendering
+    pyproject.toml      — Python setup stuff (you don't need to touch this)
 ```
